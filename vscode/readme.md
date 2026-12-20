@@ -32,5 +32,8 @@ mac 快捷键
 
 
 代码回去
-option + command + <
-option + command + >
+macOS：Control + -
+macOS：Control + Shift + -
+
+Windows/Linux：Alt + ←
+Windows/Linux：Alt + →

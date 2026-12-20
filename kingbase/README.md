@@ -128,7 +128,31 @@ SELECT * FROM biz.user_info WHERE status = 1;
 SELECT count(*) FROM biz.user_info;
 ```
 
-### 4.3 更新数据
+### 4.3 纵向格式化查询结果
+
+Kingbase 的 `ksql` 没有 MySQL 完全一样的 `\G`，可以使用 `\x` 开启扩展显示模式，实现类似纵向展示效果。
+
+```sql
+\x on
+SELECT * FROM biz.user_info WHERE id = 1;
+\x off
+```
+
+常用模式：
+
+```sql
+\x on
+\x off
+\x auto
+```
+
+说明：
+
+- `\x on`：开启纵向显示
+- `\x off`：关闭纵向显示
+- `\x auto`：结果太宽时自动切换纵向显示
+
+### 4.4 更新数据
 
 ```sql
 UPDATE biz.user_info
@@ -136,7 +160,7 @@ SET status = 0
 WHERE username = 'alice';
 ```
 
-### 4.4 删除数据
+### 4.5 删除数据
 
 ```sql
 DELETE FROM biz.user_info
@@ -303,6 +327,7 @@ ORDER BY pg_total_relation_size(relid) DESC;
 \dt
 \d biz.user_info
 \du
+\x
 \q
 ```
 

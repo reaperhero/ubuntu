@@ -1,5 +1,7 @@
 # ck
 
+- [日常连接与增删改查](./日常连接与增删改查.md)
+
 
 ## 配置文件说明
 
@@ -33,4 +35,3 @@ https://www.cnblogs.com/zhoujinyi/tag/ClickHouse/
     </my_shard>
 </remote_servers>
 ```
-

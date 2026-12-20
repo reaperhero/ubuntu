@@ -15,7 +15,19 @@ select * from dba_free_space; -- 查看数据文件空闲信息
 SELECT CONCAT('drop TABLE ',TABLE_NAME) FROM user_tables;    -- 批量删除表
 
 
+
+/*企业版使用SYSDBA用户登录进行操作*/
+/*修改用户“登录失败次数”资源限制为UNLIMITED*/
+alter user 用户名 limit FAILED_LOGIN_ATTEMPS UNLIMITED;
+/*解锁用户*/
+ALTER USER 用户名 ACCOUNT UNLOCK;
+---或者
+CALL SP_UNLOCK_USER('用户名');
+
+
 set feed 10; -- 分页显示
+
+SELECT NAME FROM SYS.SYSOBJECTS WHERE TYPE$ = 'SCH';  -- 查看有哪些数据库
 
 SET SCHEMA SALES; -- 切换模式，从当前模式切换到SALES模式
 
